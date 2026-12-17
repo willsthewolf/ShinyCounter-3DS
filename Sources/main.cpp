@@ -25,6 +25,19 @@ namespace CTRPluginFramework
     static u32  g_count   = 0;
     static bool g_visible = true;
     static volatile bool g_saliendo = false;   // true mientras el juego se cierra/reinicia
+
+    // Combinación de reinicio del juego. Mientras se pulsa (y un rato después)
+    // no dibujamos nada: el juego empieza a liberar la pantalla al reiniciar y,
+    // si el overlay dibuja en ese momento, lee una pantalla que ya no existe.
+    static const u32 COMBO_RESET = Key::L | Key::R | Key::Start;
+    static const u32 FRAMES_PAUSA_RESET = 300;   // ~5 segundos
+    static volatile u32 g_pausaDibujo = 0;
+
+    static void ComprobarReset()
+    {
+        if (Controller::IsKeysDown(COMBO_RESET))
+            g_pausaDibujo = FRAMES_PAUSA_RESET;
+    }
     // Texto ya preparado para el overlay. Es un puntero que se crea en main()
     // y nunca se libera: así no hay destructores globales al cerrar el juego.
     static std::string *g_texto = nullptr;
@@ -66,6 +79,8 @@ namespace CTRPluginFramework
     // marcada en el menú del plugin (viene marcada por defecto).
     static void CadaFrame(MenuEntry *)
     {
+        ComprobarReset();
+
         if (g_saliendo || !Controller::IsKeysDown(MODIFICADOR))
             return;
 
@@ -93,7 +108,17 @@ namespace CTRPluginFramework
     {
         // No se crean strings aquí: esta función corre en cada frame,
         // también mientras el juego se está reiniciando.
-        if (g_saliendo || !g_visible || screen.IsTop || !g_texto)
+        if (g_saliendo || screen.IsTop)
+            return false;
+
+        ComprobarReset();
+        if (g_pausaDibujo > 0)
+        {
+            g_pausaDibujo--;
+            return false;
+        }
+
+        if (!g_visible || !g_texto)
             return false;
 
         screen.Draw(*g_texto, POS_X, POS_Y, Color::White, Color::Black);
@@ -140,29 +165,4 @@ namespace CTRPluginFramework
             Keyboard kb("Nuevo valor del contador:");
             u32 valor = g_count;
             if (kb.Open(valor, g_count) >= 0)
-            {
-                g_count = valor;
-                ActualizarTexto();
-                Guardar();
-            }
-        }));
-
-        menu->Append(new MenuEntry("Poner a 0", nullptr, [](MenuEntry *)
-        {
-            if (MessageBox("¿Poner el contador a 0?", DialogType::DialogYesNo)())
-            {
-                g_count = 0;
-                ActualizarTexto();
-                Guardar();
-            }
-        }));
-
-        menu->Run();
-
-        // Al reiniciar el juego, menu->Run() termina y llegamos aquí.
-        // No hacemos "delete menu": destruir el menú mientras el juego se
-        // cierra es el sospechoso principal del cuelgue al reiniciar.
-        // La memoria se libera igual al cerrarse el proceso.
-        return 0;
-    }
-}
+         
