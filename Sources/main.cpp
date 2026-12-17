@@ -103,11 +103,14 @@ namespace CTRPluginFramework
     void PatchProcess(FwkSettings &settings) { }
 
     // El juego se cierra (p. ej. reinicio con L+R+Start). El contador ya se
-    // guardó al pulsar el botón, así que aquí solo paramos el overlay.
+    // guardó al pulsar el botón, así que aquí solo marcamos que salimos:
+    // DibujarContador y CadaFrame ven g_saliendo y dejan de hacer nada.
+    // No llamamos a OSD::Stop: quitar el callback desde aquí, mientras el
+    // juego puede estar dibujando un frame en paralelo, podía colgarlo
+    // de vez en cuando.
     void OnProcessExit(void)
     {
         g_saliendo = true;
-        OSD::Stop(DibujarContador);
     }
 
     int main(void)
