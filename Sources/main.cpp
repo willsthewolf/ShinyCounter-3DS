@@ -165,4 +165,29 @@ namespace CTRPluginFramework
             Keyboard kb("Nuevo valor del contador:");
             u32 valor = g_count;
             if (kb.Open(valor, g_count) >= 0)
-         
+            {
+                g_count = valor;
+                ActualizarTexto();
+                Guardar();
+            }
+        }));
+
+        menu->Append(new MenuEntry("Poner a 0", nullptr, [](MenuEntry *)
+        {
+            if (MessageBox("¿Poner el contador a 0?", DialogType::DialogYesNo)())
+            {
+                g_count = 0;
+                ActualizarTexto();
+                Guardar();
+            }
+        }));
+
+        menu->Run();
+
+        // Al reiniciar el juego, menu->Run() termina y llegamos aquí.
+        // No hacemos "delete menu": destruir el menú mientras el juego se
+        // cierra es el sospechoso principal del cuelgue al reiniciar.
+        // La memoria se libera igual al cerrarse el proceso.
+        return 0;
+    }
+}
