@@ -29,6 +29,7 @@ A simple **on-screen encounter counter** for shiny hunting on a modded 3DS. It's
 3. Open the Rosalina menu (**L + Down + Select**), set **Plugin Loader** to **Enabled** and choose **Save settings**.
 4. Start the game. The screen flashes blue when the plugin loads.
 
+### 3DS Games Title IDs
 | Game | Title ID |
 |---|---|
 | Pokémon X | `0004000000055D00` |
@@ -39,6 +40,22 @@ A simple **on-screen encounter counter** for shiny hunting on a modded 3DS. It's
 | Pokémon Moon | `0004000000175E00` |
 | Pokémon Ultra Sun | `00040000001B5000` |
 | Pokémon Ultra Moon | `00040000001B5100` |
+
+### Virtual Console Title IDs
+
+Each language of a Virtual Console game has its own Title ID. Check yours in FBI → Titles if you're unsure.
+
+| Game | English | Spanish | French | German | Italian | Japanese | Korean |
+|---|---|---|---|---|---|---|---|
+| Pokémon Red | `0004000000171000` | `0004000000171900` | `0004000000171600` | `0004000000171300` | `0004000000171C00` | `0004000000170C00` | — |
+| Pokémon Blue | `0004000000171100` | `0004000000171A00` | `0004000000171700` | `0004000000171400` | `0004000000171D00` | `0004000000170E00` | — |
+| Pokémon Green | — | — | — | — | — | `0004000000170D00` | — |
+| Pokémon Yellow | `0004000000171200` | `0004000000171B00` | `0004000000171800` | `0004000000171500` | `0004000000171E00` | `0004000000170F00` | — |
+| Pokémon Gold | `0004000000172600` | `0004000000172F00` | `0004000000172C00` | `0004000000172900` | `0004000000173200` | `0004000000172300` | `0004000000173500` |
+| Pokémon Silver | `0004000000172700` | `0004000000173000` | `0004000000172D00` | `0004000000172A00` | `0004000000173300` | `0004000000172400` | `0004000000173600` |
+| Pokémon Crystal | `0004000000172800` | `0004000000173100` | `0004000000172E00` | `0004000000172B00` | `0004000000173400` | `0004000000172500` | — |
+
+*Title IDs from [Bl4ckSh4rk's 3DS title list](https://gist.github.com/Bl4ckSh4rk/256ed3b857c9677310837d5180121f35). Virtual Console support is untested. Reports are welcome!*
 
 You can check any game's Title ID in FBI → Titles.
 
